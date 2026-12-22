@@ -35,12 +35,16 @@ vi.mock("pele/lazy", () => ({
   },
 }));
 
+function setup(empty: boolean) {
+  state.empty = empty;
+}
+
 describe.each(["plain", "math"])("%s diagram sanitizer", (mode) => {
   it.each([
     { empty: true, description: "leaves the container empty when sanitization fails" },
     { empty: false, description: "renders only the sanitized fragment" },
   ])("$description", async ({ empty }) => {
-    state.empty = empty;
+    setup(empty);
     await using _screen = await render(
       <Suspense fallback={null}>
         <MermaidDiagram
