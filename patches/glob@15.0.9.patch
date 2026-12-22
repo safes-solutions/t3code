@@ -36,4 +36,4 @@ index 0000000..6569b0d
 +  matches.then(paths => callback(null, paths), callback)
 +}
 +
-+module.exports = Object.assign(glob, api)
++module.exports = Object.assign(glob, api, { glob })
