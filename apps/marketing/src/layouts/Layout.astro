@@ -60,13 +60,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialImageAlt} />
-    <link
-      rel="preload"
-      href={dmSansLatinUrl}
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    <link rel="preload" href={dmSansLatinUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
@@ -89,7 +83,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
             <span class="nav-brand-name">Code</span>
           </a>
           <div class="nav-right">
-            <a class="nav-link" href="/download">Download</a>
+            <a class="nav-link" href="/download">
+              Download
+            </a>
             <a
               class="nav-stars"
               href={GITHUB_REPOSITORY_URL}
@@ -97,10 +93,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
               rel="noopener noreferrer"
               aria-label={`Star T3 Code on GitHub, ${MARKETING_STATS.githubStars} stars`}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2.3l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.12l-5.8 3.05 1.11-6.47-4.7-4.58 6.49-.94L12 2.3z"/>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2.3l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.12l-5.8 3.05 1.11-6.47-4.7-4.58 6.49-.94L12 2.3z" />
               </svg>
-              <span><strong>{MARKETING_STATS.githubStars}</strong> GitHub stars</span>
+              <span>
+                <strong>{MARKETING_STATS.githubStars}</strong> GitHub stars
+              </span>
             </a>
           </div>
         </div>
@@ -127,11 +131,19 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
             <span>&copy; {new Date().getFullYear()} T3 Tools Inc · MIT licensed</span>
           </div>
           <div class="footer-links">
-            <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://discord.gg/jn4EGJjrvv" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="https://discord.gg/jn4EGJjrvv" target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
             <a href="/download">Download</a>
-            <a href={IOS_APP_STORE_URL} target="_blank" rel="noopener noreferrer">iOS app</a>
-            <a href={ANDROID_PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Android app</a>
+            <a href={IOS_APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+              iOS app
+            </a>
+            <a href={ANDROID_PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+              Android app
+            </a>
             <a href="/terms-of-service">Terms</a>
             <a href="/privacy-policy">Privacy</a>
             <a href="/security-policy">Security</a>
@@ -261,8 +273,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     font-size: 14px;
     padding: 10px 18px;
     border-radius: 8px;
-    transition: transform 0.18s ease, background 0.18s ease,
-      border-color 0.18s ease, color 0.18s ease;
+    transition:
+      transform 0.18s ease,
+      background 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
     white-space: nowrap;
   }
 
@@ -326,15 +341,23 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
   /* Page-load sequence: [data-rise] plays once with delay --d. */
   @keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   [data-rise] {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-rise] { animation: none; }
+    [data-rise] {
+      animation: none;
+    }
   }
 </style>
 
@@ -429,7 +452,10 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     font-size: 13px;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    transition:
+      color 0.18s ease,
+      border-color 0.18s ease,
+      background 0.18s ease;
   }
 
   .nav-stars:hover {

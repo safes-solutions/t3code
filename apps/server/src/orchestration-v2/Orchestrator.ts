@@ -8870,10 +8870,17 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       if (Option.isNone(session) || session.value.hasPendingBackgroundWorkForThread === undefined) {
         return false;
       }
-      return yield* session.value
-        .hasPendingBackgroundWorkForThread(providerThread)
-        // A failed probe cannot confirm that the work ended.
-        .pipe(Effect.catchCause(() => Effect.succeed(true)));
+      const probe = session.value.hasPendingBackgroundWorkForThread(providerThread);
+      // A failed probe cannot confirm that the work ended. Let the effect worker
+      // retry settlement before recording a receipt. On the final attempt or a direct
+      // interrupt, still settle other items and keep the unconfirmed roster.
+      if (
+        input.command.type === "thread.background-work.settle" &&
+        input.command.retryOnProbeFailure
+      ) {
+        return yield* probe;
+      }
+      return yield* probe.pipe(Effect.catchCause(() => Effect.succeed(true)));
     });
     for (const item of pendingBackgroundTurnItems({
       turnItems: input.projection.turnItems,

@@ -213,6 +213,7 @@ internal class ReviewDiffCanvasDrawing(context: Context) {
   }
 
   private data class WidthEntry(val row: DiffRow, val tokens: List<DiffToken>?, val width: Float)
+
   private var widthEntries = emptyMap<String, WidthEntry>()
   private var widthRows: List<DiffRow>? = null
   private var widthTokens: Map<String, List<DiffToken>>? = null

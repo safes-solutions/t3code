@@ -1,0 +1,40 @@
+diff --git a/package.json b/package.json
+index e497618..4977ccc 100644
+--- a/package.json
++++ b/package.json
+@@ -15,5 +15,5 @@
+     }
+   },
+-  "main": "./dist/commonjs/index.min.js",
++  "main": "./dist/commonjs/compat.cjs",
+   "module": "./dist/esm/index.min.js",
+   "types": "./dist/commonjs/index.d.ts",
+@@ -37,5 +37,5 @@
+       "require": {
+         "types": "./dist/commonjs/index.d.ts",
+-        "default": "./dist/commonjs/index.min.js"
++        "default": "./dist/commonjs/compat.cjs"
+       }
+     }
+diff --git a/dist/commonjs/compat.cjs b/dist/commonjs/compat.cjs
+new file mode 100644
+index 0000000..6569b0d
+--- /dev/null
++++ b/dist/commonjs/compat.cjs
+@@ -0,0 +1,16 @@
++'use strict'
++
++// Keep the callback and callable CommonJS API for legacy build tools.
++const api = require('./index.min.js')
++function glob(pattern, options, callback) {
++  if (typeof options === 'function') {
++    callback = options
++    options = undefined
++  }
++  const matches = api.glob(pattern, options)
++  if (typeof callback !== 'function') return matches
++  matches.then(paths => callback(null, paths), callback)
++  return matches
++}
++
++module.exports = Object.assign(glob, api, { glob })
