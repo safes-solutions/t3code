@@ -516,7 +516,14 @@ const make = Effect.gen(function* () {
         );
       if (result === null) return null;
       if (result.exitCode === 0 || result.exitCode === allowedExitCode) return result;
-      if (result.stderr.toLowerCase().includes("not a git repository")) return null;
+      // Git 2.56 also names the invalid gitfile when a worktree loses its repository.
+      const stderr = result.stderr.toLowerCase();
+      if (
+        stderr.includes("not a git repository") ||
+        stderr.includes("gitfile does not point to a valid repository:")
+      ) {
+        return null;
+      }
       return yield* failure(
         result.stderr.trim().split(/\r?\n/)[0]?.slice(0, 1000) || "command failed",
       );
