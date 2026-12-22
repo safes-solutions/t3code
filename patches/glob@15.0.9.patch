@@ -21,7 +21,7 @@ new file mode 100644
 index 0000000..6569b0d
 --- /dev/null
 +++ b/dist/commonjs/compat.cjs
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,16 @@
 +'use strict'
 +
 +// Keep the callback and callable CommonJS API for legacy build tools.
@@ -34,6 +34,7 @@ index 0000000..6569b0d
 +  const matches = api.glob(pattern, options)
 +  if (typeof callback !== 'function') return matches
 +  matches.then(paths => callback(null, paths), callback)
++  return matches
 +}
 +
 +module.exports = Object.assign(glob, api, { glob })

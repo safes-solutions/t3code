@@ -402,7 +402,7 @@ patchedDependencies:
   expo-network@58.0.3: cd09b6d1744dde4efa081b5619ebcff38877d98f7502a51cab121629dece8237
   expo-sharing@58.0.19: 61a9741dc6166fdbb5baa2e489275a65dd21aa11d2c915f490a1b337a4468e76
   expo-widgets@58.0.20: 8bf49067f93742855e15f29559ac75c8b50230b47069060993c9ea01dac11171
-  glob@15.0.9: 2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e
+  glob@15.0.9: 441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361
   mdast-util-math@3.0.0: afe6b2c89e1eaddfd3c90cf2723f12c9a17d513e65beff51653781486013251c
   micromark-extension-gfm-table@2.1.1: 9ad23a530e45d9f83cba1da8654fe16d5af8b59d5c73d5c7a7c91fd25b9be1d8
   micromark-extension-llm-math@3.1.0: 49ab4815c18b003f6af998dcc6c258c17a21b50b2cc87745f12d4bd8b6d591f9
@@ -13250,12 +13250,12 @@ snapshots:
   '@electron/asar@3.4.1':
     dependencies:
       commander: 5.1.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       minimatch: 3.1.5
 
   '@electron/asar@4.3.0':
     dependencies:
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       minimatch: 11.0.19
 
   '@electron/fuses@1.8.0':
@@ -13640,7 +13640,7 @@ snapshots:
       expo-server: 58.0.5
       fetch-nodeshim: 0.4.10
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       lan-network: 0.2.1
       multitars: 1.0.2
       node-forge: 1.4.5
@@ -13696,7 +13696,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       semver: 7.8.6
       slugify: 1.6.9
       xcode: 3.0.1
@@ -13716,7 +13716,7 @@ snapshots:
       '@expo/require-utils': 58.0.4(@tsc-rs/typescript@0.8.0)(supports-color@8.1.1)
       deepmerge: 4.3.1
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       resolve-workspace-root: 2.0.1
       semver: 7.8.6
       slugify: 1.6.9
@@ -13776,7 +13776,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       ignore: 5.3.2
       minimatch: 11.0.19
       resolve-from: 5.0.0
@@ -13871,7 +13871,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3(supports-color@8.1.1)
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       hermes-parser: 0.36.1
       jsc-safe-url: 0.2.4
       lightningcss: 1.33.0
@@ -18484,7 +18484,7 @@ snapshots:
       expo-structured-headers: 58.0.1
       expo-updates-interface: 58.0.1(f413cfb9dde9857d6ba36f1a09f82e56)
       getenv: 2.0.0
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
       ignore: 5.3.2
       nullthrows: 1.1.1
       react: 19.3.0
@@ -18860,7 +18860,7 @@ snapshots:
 
   glob-to-regexp@0.4.1: {}
 
-  glob@15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e):
+  glob@15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361):
     dependencies:
       minimatch: 11.0.19
       path-scurry: 4.1.4
@@ -21256,7 +21256,7 @@ snapshots:
 
   rimraf@2.6.3:
     dependencies:
-      glob: 15.0.9(patch_hash=2c44a5d311dd46b5175cf112bf50dc3b03fa3798c0cf0028a232565aa13dfb8e)
+      glob: 15.0.9(patch_hash=441115bcd5de901f8b9c258eec324f8994b8d17c3c71012216c8a74bf853d361)
 
   roarr@2.15.4:
     dependencies:

@@ -191,6 +191,7 @@ export const layerExecutor: Layer.Layer<
                     ? Effect.void
                     : threads.dispatch({
                         type: "thread.background-work.settle",
+                        retryOnProbeFailure: willRetry,
                         commandId: CommandId.make(`${effect.id}:background-work-settled`),
                         ...(request.subagent === undefined || outcome === undefined
                           ? {}

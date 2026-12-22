@@ -20,6 +20,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
 import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
 import * as EffectWorker from "./EffectWorker.ts";
 import * as EventSink from "./EventSink.ts";
@@ -43,7 +44,7 @@ const stopEarlierBackgroundWork = ({
   workflowMember = false,
 }: {
   readonly failedStart?: boolean;
-  readonly backgroundWorkAfterStop?: "running" | "unknown";
+  readonly backgroundWorkAfterStop?: "running" | "unknown" | "transient";
   readonly stopWithQueue?: "thread.stop" | "run.interrupt";
   readonly olderStart?: boolean;
   readonly workflowMember?: boolean;
@@ -53,6 +54,7 @@ const stopEarlierBackgroundWork = ({
     Effect.gen(function* () {
       const cwd = yield* checkpointWorkspace("background-work-stop");
       const events = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2Event>();
+      let probeAttempts = 0;
       const started: ProviderAdapter.ProviderAdapterV2TurnInput[] = [];
       const interrupts: ProviderAdapter.ProviderAdapterV2InterruptInput[] = [];
       const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
@@ -89,7 +91,11 @@ const stopEarlierBackgroundWork = ({
                         ) {
                           return false;
                         }
-                        if (backgroundWorkAfterStop === "unknown") {
+                        probeAttempts++;
+                        if (
+                          backgroundWorkAfterStop === "unknown" ||
+                          (backgroundWorkAfterStop === "transient" && probeAttempts === 1)
+                        ) {
                           return yield* Effect.die("Background work probe failed");
                         }
                         return backgroundWorkAfterStop === "running";
@@ -914,6 +920,28 @@ const stopEarlierBackgroundWork = ({
         );
         yield* worker.drain();
 
+        if (backgroundWorkAfterStop === "unknown") {
+          // Exhaust the worker's bounded retries. Other interrupted work must
+          // finally settle without clearing the unverified provider roster.
+          for (const delay of [100, 200, 400, 800]) {
+            yield* TestClock.adjust(delay);
+            yield* worker.drain();
+          }
+          assert.equal(probeAttempts, 5);
+        }
+        if (backgroundWorkAfterStop === "transient") {
+          assert.equal(probeAttempts, 1);
+          const pending = yield* orchestrator.getThreadProjection(threadId);
+          assert.deepEqual(
+            pending.providerThreads.find((candidate) => candidate.id === codexProviderThread.id)
+              ?.pendingBackgroundTasks,
+            backgroundTasks,
+          );
+          yield* TestClock.adjust("1 second");
+          yield* worker.drain();
+          assert.equal(probeAttempts, 2);
+        }
+
         assert.sameDeepMembers(
           interrupts.map((interrupt) => [interrupt.providerThread.id, interrupt.providerTurnId]),
           [
@@ -921,6 +949,10 @@ const stopEarlierBackgroundWork = ({
               ? []
               : [[otherProviderThreadId, latestRun.providerTurnId]]),
             [codexProviderThread.id, reviewerRun.providerTurnId],
+            ...Array.from({ length: Math.max(0, probeAttempts - 1) }, () => [
+              codexProviderThread.id,
+              reviewerRun.providerTurnId,
+            ]),
           ],
         );
         const after = yield* orchestrator.getThreadProjection(threadId);
@@ -965,7 +997,9 @@ const stopEarlierBackgroundWork = ({
           assert.deepEqual(
             after.providerThreads.find((candidate) => candidate.id === codexProviderThread.id)
               ?.pendingBackgroundTasks,
-            backgroundWorkAfterStop === undefined ? [] : backgroundTasks,
+            backgroundWorkAfterStop === undefined || backgroundWorkAfterStop === "transient"
+              ? []
+              : backgroundTasks,
           );
           assert.deepEqual(
             after.providerThreads.find((candidate) => candidate.id === otherProviderThreadId)
@@ -996,6 +1030,10 @@ it.effect("Stop settles workflow members without subagent turn items", () =>
 it.effect(
   "Stop clears a stale roster after a refused run takes ownership of the provider thread",
   () => stopEarlierBackgroundWork({ failedStart: true }),
+);
+
+it.effect("Stop retries a failed settlement probe without losing the roster", () =>
+  stopEarlierBackgroundWork({ failedStart: true, backgroundWorkAfterStop: "transient" }),
 );
 
 it.effect("Stop preserves the roster when the background work probe fails", () =>
