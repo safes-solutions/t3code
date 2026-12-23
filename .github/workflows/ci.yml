@@ -40,7 +40,7 @@ jobs:
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
-             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
           'ubuntu-24.04' || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 5
@@ -92,7 +92,7 @@ jobs:
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
-             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
           'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
     timeout-minutes: 10
@@ -380,7 +380,7 @@ jobs:
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
-             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
           'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 10
@@ -528,7 +528,7 @@ jobs:
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
-             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
           'macos-26' || 'blacksmith-6vcpu-macos-26' }}
     timeout-minutes: 10
