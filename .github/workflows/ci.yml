@@ -10,13 +10,16 @@ permissions:
   contents: read
 
 concurrency:
-  # Keep this fork's PR #2 separate from the stalled Blacksmith queue.
+  # Keep the two security PRs separate from stalled Blacksmith runs.
   group: >-
     ci-${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-        'hosted-2' || github.event.pull_request.number || github.sha }}
+        'hosted-2' || github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 3 &&
+        'hosted-3' || github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Permit hosted testing only on the two security PRs and the #3 merge
+  # directly onto the #2 commit. Later pushes retain the usual runner pools.
   # Skips jobs a pull request cannot affect: a web change does not run the
   # server shards, a server change does not run the mobile tests, and the macOS
   # lint (~6.7x a Linux minute) runs only for native mobile sources.
@@ -25,8 +28,20 @@ jobs:
   # open: if the diff cannot be resolved, everything runs.
   changes:
     name: Changes
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
+    runs-on: &small-runner >-
+      ${{ github.repository == 'safes-solutions/t3code' && (
+            github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.number == 3 &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.head_ref == 'fix/security-parse5-december-2026' &&
+             github.base_ref == 'main' &&
+             github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+          ) &&
           'ubuntu-24.04' || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 5
     outputs:
@@ -65,8 +80,20 @@ jobs:
   # when every other job passes or was skipped by `changes`.
   lint:
     name: Lint
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
+    runs-on: &large-runner >-
+      ${{ github.repository == 'safes-solutions/t3code' && (
+            github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.number == 3 &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.head_ref == 'fix/security-parse5-december-2026' &&
+             github.base_ref == 'main' &&
+             github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+          ) &&
           'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
     timeout-minutes: 10
     steps:
@@ -118,9 +145,7 @@ jobs:
     name: Build and Typecheck
     needs: changes
     if: ${{ !cancelled() && (needs.changes.outputs.build != 'false' || needs.changes.outputs.typecheck != 'false') }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
+    runs-on: *large-runner
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -209,9 +234,7 @@ jobs:
     name: Test
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.test != 'false' }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
+    runs-on: *large-runner
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -292,9 +315,7 @@ jobs:
     name: Test Web
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.test_web != 'false' }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
+    runs-on: *large-runner
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -347,8 +368,20 @@ jobs:
   # ~15s for `changes`: a shard the change cannot affect stops after checkout.
   test_server:
     name: Test Server ${{ matrix.shard }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
+    runs-on: &medium-runner >-
+      ${{ github.repository == 'safes-solutions/t3code' && (
+            github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.number == 3 &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.head_ref == 'fix/security-parse5-december-2026' &&
+             github.base_ref == 'main' &&
+             github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+          ) &&
           'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
     timeout-minutes: 10
     strategy:
@@ -450,9 +483,7 @@ jobs:
     name: Rust
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.rust != 'false' }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-4vcpu-ubuntu-2404' }}
+    runs-on: *medium-runner
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -486,7 +517,19 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.mobile_native != 'false' }}
     runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
+      ${{ github.repository == 'safes-solutions/t3code' && (
+            github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.number == 3 &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.head_ref == 'fix/security-parse5-december-2026' &&
+             github.base_ref == 'main' &&
+             github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/t3code/fix/security-parse5-december-2026'))
+          ) &&
           'macos-26' || 'blacksmith-6vcpu-macos-26' }}
     timeout-minutes: 10
     steps:
@@ -517,9 +560,7 @@ jobs:
     name: Release Smoke
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.release_smoke != 'false' }}
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
+    runs-on: *large-runner
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -557,9 +598,7 @@ jobs:
         mobile_native_static_analysis,
         release_smoke,
       ]
-    runs-on: >-
-      ${{ github.repository == 'safes-solutions/t3code' && github.event.pull_request.number == 2 &&
-          'ubuntu-24.04' || 'blacksmith-2vcpu-ubuntu-2404' }}
+    runs-on: *small-runner
     timeout-minutes: 5
     steps:
       - name: Require every job to pass
