@@ -222,6 +222,10 @@ minimumReleaseAgeExclude:
   - pele@1.8.0
 
 overrides:
+  "http-cache-semantics@>=4 <4.3.0": "4.3.0"
+  # rehype-raw needs the parse5 8 tokenizer adapter when HTML spans Markdown nodes.
+  "hast-util-raw@>=9 <9.2.2": "9.2.2"
+  "parse5@>=7 <8.1.1": "8.1.1"
   # Pin every patched package, including transitive dependencies, so lockfile-free
   # release installs cannot drift past the patch. Update these with patchedDependencies.
   react-native-image-viewing: 0.2.2
