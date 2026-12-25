@@ -18,8 +18,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Hosted CI for #4–#6 applies only to the matching in-repo PR branches.
-  # Preserve the earlier #2 and #3 rules, including the specific #3 push.
+  # Each hosted main run is tied to its preceding main SHA and exact PR branch.
+  # Other pushes retain the usual runner pools.
   # Skips jobs a pull request cannot affect: a web change does not run the
   # server shards, a server change does not run the mobile tests, and the macOS
   # lint (~6.7x a Linux minute) runs only for native mobile sources.
@@ -44,6 +44,14 @@ jobs:
              github.head_ref == 'fix/security-parse5-december-2026' &&
              github.base_ref == 'main' &&
              github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '8698131b0b116570eb615e42944ebe46fe62cf32' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #4 from safes-solutions/fix/security-2026-12-25-main-hono')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
@@ -103,6 +111,14 @@ jobs:
              github.head_ref == 'fix/security-parse5-december-2026' &&
              github.base_ref == 'main' &&
              github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '8698131b0b116570eb615e42944ebe46fe62cf32' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #4 from safes-solutions/fix/security-2026-12-25-main-hono')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
@@ -400,6 +416,14 @@ jobs:
              github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
+             github.event.before == '8698131b0b116570eb615e42944ebe46fe62cf32' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #4 from safes-solutions/fix/security-2026-12-25-main-hono')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
              startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
@@ -553,6 +577,14 @@ jobs:
              github.head_ref == 'fix/security-parse5-december-2026' &&
              github.base_ref == 'main' &&
              github.event.pull_request.base.sha == '28a4fdcfd773855d3921312bab440d665fa5dd4b') ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '8698131b0b116570eb615e42944ebe46fe62cf32' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #4 from safes-solutions/fix/security-2026-12-25-main-hono')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
