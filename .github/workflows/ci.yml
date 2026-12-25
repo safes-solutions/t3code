@@ -54,6 +54,10 @@ jobs:
              startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
+             github.event.before == '1a6f58208757c4b86d25fd637e2661106e6c5674' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #6 from safes-solutions/fix/security-2026-12-25-main-pnpm')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
              startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
@@ -119,6 +123,10 @@ jobs:
              github.ref == 'refs/heads/main' &&
              github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
              startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '1a6f58208757c4b86d25fd637e2661106e6c5674' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #6 from safes-solutions/fix/security-2026-12-25-main-pnpm')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
@@ -424,6 +432,10 @@ jobs:
              startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
+             github.event.before == '1a6f58208757c4b86d25fd637e2661106e6c5674' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #6 from safes-solutions/fix/security-2026-12-25-main-pnpm')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
              startsWith(github.event.head_commit.message, 'Merge pull request #3 from safes-solutions/fix/security-parse5-december-2026'))
           ) &&
@@ -585,6 +597,10 @@ jobs:
              github.ref == 'refs/heads/main' &&
              github.event.before == '122ab2c23d750d64ffe77c1a304f1a89d5d9b544' &&
              startsWith(github.event.head_commit.message, 'Merge pull request #5 from safes-solutions/fix/security-2026-12-25-main-astro')) ||
+            (github.event_name == 'push' &&
+             github.ref == 'refs/heads/main' &&
+             github.event.before == '1a6f58208757c4b86d25fd637e2661106e6c5674' &&
+             startsWith(github.event.head_commit.message, 'Merge pull request #6 from safes-solutions/fix/security-2026-12-25-main-pnpm')) ||
             (github.event_name == 'push' &&
              github.ref == 'refs/heads/main' &&
              github.event.before == '28a4fdcfd773855d3921312bab440d665fa5dd4b' &&
