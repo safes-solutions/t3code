@@ -18,8 +18,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Permit hosted testing only on the two security PRs and the #3 merge
-  # directly onto the #2 commit. Later pushes retain the usual runner pools.
+  # Hosted CI for #4–#6 applies only to the matching in-repo PR branches.
+  # Preserve the earlier #2 and #3 rules, including the specific #3 push.
   # Skips jobs a pull request cannot affect: a web change does not run the
   # server shards, a server change does not run the mobile tests, and the macOS
   # lint (~6.7x a Linux minute) runs only for native mobile sources.
@@ -31,6 +31,13 @@ jobs:
     runs-on: &small-runner >-
       ${{ github.repository == 'safes-solutions/t3code' && (
             github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.base_ref == 'main' && (
+               (github.event.pull_request.number == 4 && github.head_ref == 'fix/security-2026-12-25-main-hono') ||
+               (github.event.pull_request.number == 5 && github.head_ref == 'fix/security-2026-12-25-main-astro') ||
+               (github.event.pull_request.number == 6 && github.head_ref == 'fix/security-2026-12-25-main-pnpm')
+             )) ||
             (github.event_name == 'pull_request' &&
              github.event.pull_request.number == 3 &&
              github.event.pull_request.head.repo.full_name == github.repository &&
@@ -83,6 +90,13 @@ jobs:
     runs-on: &large-runner >-
       ${{ github.repository == 'safes-solutions/t3code' && (
             github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.base_ref == 'main' && (
+               (github.event.pull_request.number == 4 && github.head_ref == 'fix/security-2026-12-25-main-hono') ||
+               (github.event.pull_request.number == 5 && github.head_ref == 'fix/security-2026-12-25-main-astro') ||
+               (github.event.pull_request.number == 6 && github.head_ref == 'fix/security-2026-12-25-main-pnpm')
+             )) ||
             (github.event_name == 'pull_request' &&
              github.event.pull_request.number == 3 &&
              github.event.pull_request.head.repo.full_name == github.repository &&
@@ -372,6 +386,13 @@ jobs:
       ${{ github.repository == 'safes-solutions/t3code' && (
             github.event.pull_request.number == 2 ||
             (github.event_name == 'pull_request' &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.base_ref == 'main' && (
+               (github.event.pull_request.number == 4 && github.head_ref == 'fix/security-2026-12-25-main-hono') ||
+               (github.event.pull_request.number == 5 && github.head_ref == 'fix/security-2026-12-25-main-astro') ||
+               (github.event.pull_request.number == 6 && github.head_ref == 'fix/security-2026-12-25-main-pnpm')
+             )) ||
+            (github.event_name == 'pull_request' &&
              github.event.pull_request.number == 3 &&
              github.event.pull_request.head.repo.full_name == github.repository &&
              github.head_ref == 'fix/security-parse5-december-2026' &&
@@ -519,6 +540,13 @@ jobs:
     runs-on: >-
       ${{ github.repository == 'safes-solutions/t3code' && (
             github.event.pull_request.number == 2 ||
+            (github.event_name == 'pull_request' &&
+             github.event.pull_request.head.repo.full_name == github.repository &&
+             github.base_ref == 'main' && (
+               (github.event.pull_request.number == 4 && github.head_ref == 'fix/security-2026-12-25-main-hono') ||
+               (github.event.pull_request.number == 5 && github.head_ref == 'fix/security-2026-12-25-main-astro') ||
+               (github.event.pull_request.number == 6 && github.head_ref == 'fix/security-2026-12-25-main-pnpm')
+             )) ||
             (github.event_name == 'pull_request' &&
              github.event.pull_request.number == 3 &&
              github.event.pull_request.head.repo.full_name == github.repository &&
